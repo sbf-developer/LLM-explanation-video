@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"></head><body>
+<template>
+<style>@font-face{font-family:"Newsreader";src:local("Newsreader")}@font-face{font-family:"Hanken Grotesk";src:local("Hanken Grotesk")}@font-face{font-family:"DM Mono";src:local("DM Mono")}
+  #root { position:absolute; inset:0; container-type:size; --paper:#F0EBDE; --ink:#1F2BE0; --grid:rgba(31,43,224,0.10); font-family:"Hanken Grotesk",sans-serif; color:var(--ink); }
+  .bg { position:absolute; inset:0; background:var(--paper); background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:38px 38px; }
+  .wrap { position:absolute; inset:0; padding:7cqw 5cqw; display:flex; flex-direction:column; }
+  .topbar { border-bottom:1.5px solid var(--ink); padding-bottom:1.2cqw; margin-bottom:3cqw; }
+  .topbar h2 { font-family:"Newsreader",serif; font-size:4.2cqw; font-weight:400; }
+  .flow { flex:1; display:flex; align-items:center; justify-content:space-between; gap:1.5cqw; padding:0 1cqw; }
+  .node { flex:1; min-width:0; border:1.5px solid var(--ink); background:var(--paper); padding:2cqw 1.2cqw; text-align:center; display:flex; flex-direction:column; gap:0.8cqw; min-height:18cqw; justify-content:center; }
+  .node.hero { background:var(--ink); color:var(--paper); min-height:22cqw; }
+  .node-title { font-family:"Newsreader",serif; font-size:1.8cqw; line-height:1.1; }
+  .node-sub { font-family:"DM Mono",monospace; font-size:0.85cqw; letter-spacing:0.04em; opacity:0.85; }
+  .node.hero .node-sub { opacity:0.75; }
+  .conn { font-family:"DM Mono",monospace; font-size:2.2cqw; flex-shrink:0; }
+  .stack { display:flex; flex-direction:column; gap:3px; margin:0.8cqw auto; }
+  .stack i { display:block; width:5cqw; height:1.2cqw; background:var(--ink); opacity:0.25; }
+  .stack i.on { opacity:1; }
+  .note { font-size:1.2cqw; margin-top:2cqw; max-width:90cqw; line-height:1.45; border-top:1px solid rgba(31,43,224,0.18); padding-top:1.5cqw; }
+</style>
+<div data-hf-id="hf-obsf" id="root" data-composition-id="03-pipeline" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-cv73" class="clip bg">
+    <div data-hf-id="hf-wnm4" class="wrap">
+      <div data-hf-id="hf-mndw" class="topbar"><h2 data-hf-id="hf-odoy" id="f03-pipeline-h">Model Pipeline</h2></div>
+      <div data-hf-id="hf-wykr" class="flow" id="f03-pipeline-flow">
+        <div data-hf-id="hf-uulb" class="node" id="f03-n1"><div data-hf-id="hf-vjc3" class="node-title">Token<br data-hf-id="hf-x5px">Embedding</div><div data-hf-id="hf-zjv7" class="node-sub">lookup table</div></div>
+        <div data-hf-id="hf-wuiw" class="conn">→</div>
+        <div data-hf-id="hf-m6pg" class="node" id="f03-n2"><div data-hf-id="hf-tfu2" class="node-title">Positional<br data-hf-id="hf-rsrt">Encoding</div><div data-hf-id="hf-8fcd" class="node-sub">order info</div></div>
+        <div data-hf-id="hf-urr4" class="conn">→</div>
+        <div data-hf-id="hf-c0gd" class="node hero" id="f03-n3"><div data-hf-id="hf-eyaa" class="node-title">Transformer<br data-hf-id="hf-szow">Block × N</div><div data-hf-id="hf-d1zs" class="stack"><i data-hf-id="hf-l5u7" class="on"></i><i data-hf-id="hf-j2zz" class="on"></i><i data-hf-id="hf-iooy" class="on"></i><i data-hf-id="hf-wt6k"></i><i data-hf-id="hf-zeb8"></i></div><div data-hf-id="hf-d3i3" class="node-sub">self-attention + FFN</div></div>
+        <div data-hf-id="hf-tku1" class="conn">→</div>
+        <div data-hf-id="hf-5q2y" class="node" id="f03-n4"><div data-hf-id="hf-mde2" class="node-title">Output<br data-hf-id="hf-sldv">Head</div><div data-hf-id="hf-res5" class="node-sub">linear projection</div></div>
+        <div data-hf-id="hf-tz52" class="conn">→</div>
+        <div data-hf-id="hf-9o6z" class="node" id="f03-n5"><div data-hf-id="hf-vibx" class="node-title">Softmax</div><div data-hf-id="hf-uds9" class="node-sub">vocab logits → probabilities</div></div>
+      </div>
+      <p data-hf-id="hf-944f" class="note" id="f03-pipeline-note">Decoder-only LLMs (GPT, Llama, Claude) use this left-to-right stack — no separate encoder.</p>
+    </div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const nodes = ["#f03-n1","#f03-n2","#f03-n3","#f03-n4","#f03-n5"];
+  tl.from("#f03-pipeline-h", { y: 16, opacity: 0, duration: 0.4 }, 0.2);
+  nodes.forEach((n, i) => tl.from(n, { x: -30, opacity: 0, duration: 0.55, ease: "power2.out" }, 0.8 + i * 0.7));
+  tl.from("#f03-pipeline-note", { opacity: 0, duration: 0.5 }, 4.8);
+  window.__timelines["03-pipeline"] = tl;
+</script>
+</template>
+</body></html>

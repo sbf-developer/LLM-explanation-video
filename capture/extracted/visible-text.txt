@@ -1,0 +1,14 @@
+Topic: How Large Language Models Work — Architecture Explained
+
+Audience: Curious learners with basic tech literacy.
+
+Thesis: LLMs are neural networks trained to predict the next token, built from stacked transformer decoder blocks.
+
+Spine:
+1. LLMs predict the next token in a sequence — that single objective drives everything.
+2. Text is split into tokens (subword pieces), each mapped to a dense embedding vector.
+3. Embeddings pass through many identical transformer blocks (GPT-style decoder stack).
+4. Each block: layer norm → multi-head self-attention → residual → layer norm → feed-forward → residual.
+5. Self-attention lets each token gather context from all previous tokens via Query, Key, Value.
+6. Training: predict next tokens on massive text corpora (self-supervised, parallel). Inference: generate one token at a time autoregressively.
+7. Output head projects final hidden states to vocabulary logits; softmax picks the next token.

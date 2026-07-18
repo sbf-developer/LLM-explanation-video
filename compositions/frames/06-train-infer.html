@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"></head><body>
+<template>
+<style>@font-face{font-family:"Newsreader";src:local("Newsreader")}@font-face{font-family:"Hanken Grotesk";src:local("Hanken Grotesk")}@font-face{font-family:"DM Mono";src:local("DM Mono")}
+  #root { position:absolute; inset:0; container-type:size; --paper:#F0EBDE; --ink:#1F2BE0; --grid:rgba(31,43,224,0.10); font-family:"Hanken Grotesk",sans-serif; color:var(--ink); }
+  .bg { position:absolute; inset:0; background:var(--paper); background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:38px 38px; }
+  .wrap { position:absolute; inset:0; padding:7cqw 6cqw; display:flex; flex-direction:column; }
+  .topbar h2 { font-family:"Newsreader",serif; font-size:4.2cqw; font-weight:400; border-bottom:1.5px solid var(--ink); padding-bottom:1.2cqw; margin-bottom:3cqw; }
+  .split { flex:1; display:grid; grid-template-columns:1fr 1px 1fr; gap:0; align-items:stretch; }
+  .divider { background:var(--ink); opacity:0.3; }
+  .panel { padding:0 3cqw; display:flex; flex-direction:column; gap:2cqw; }
+  .panel h3 { font-family:"Newsreader",serif; font-size:3.2cqw; font-weight:400; }
+  .tag { font-family:"DM Mono",monospace; font-size:0.95cqw; letter-spacing:0.12em; text-transform:uppercase; }
+  .diagram { border:1.5px solid var(--ink); padding:2cqw; flex:1; display:flex; flex-direction:column; justify-content:center; gap:1.2cqw; min-height:22cqw; }
+  .row { display:flex; align-items:center; gap:1cqw; font-family:"DM Mono",monospace; font-size:1.1cqw; }
+  .box { border:1px solid var(--ink); padding:0.6cqw 1cqw; min-width:5cqw; text-align:center; }
+  .box.fill { background:var(--ink); color:var(--paper); }
+  .arrow-r { font-size:1.4cqw; }
+  .loop { border:1.5px dashed var(--ink); padding:1.5cqw; margin-top:1cqw; font-size:1.05cqw; line-height:1.5; }
+  ul { font-size:1.1cqw; line-height:1.45; padding-left:1.5cqw; }
+</style>
+<div data-hf-id="hf-pbgr" id="root" data-composition-id="06-train-infer" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-cv73" class="clip bg">
+    <div data-hf-id="hf-wnm4" class="wrap">
+      <div data-hf-id="hf-mndw" class="topbar"><h2 data-hf-id="hf-5bkd" id="f06-train-infer-h">Training vs Inference</h2></div>
+      <div data-hf-id="hf-hgc8" class="split">
+        <div data-hf-id="hf-3vjp" class="panel" id="f06-train">
+          <div data-hf-id="hf-1tx2" class="tag">Training</div>
+          <h3 data-hf-id="hf-2yvx">Parallel next-token prediction</h3>
+          <div data-hf-id="hf-yk1z" class="diagram">
+            <div data-hf-id="hf-thy4" class="row"><span data-hf-id="hf-e1vr" class="box">t₁</span><span data-hf-id="hf-ghv5" class="arrow-r">→</span><span data-hf-id="hf-5unp" class="box fill">t₂</span></div>
+            <div data-hf-id="hf-lt04" class="row"><span data-hf-id="hf-dnkq" class="box">t₂</span><span data-hf-id="hf-plk5" class="arrow-r">→</span><span data-hf-id="hf-68yq" class="box fill">t₃</span></div>
+            <div data-hf-id="hf-km31" class="row"><span data-hf-id="hf-d99p" class="box">t₃</span><span data-hf-id="hf-qsh8" class="arrow-r">→</span><span data-hf-id="hf-88hv" class="box fill">t₄</span></div>
+          </div>
+          <ul data-hf-id="hf-ovcc"><li data-hf-id="hf-f0ri">Billions of tokens from text corpora</li><li data-hf-id="hf-x4uv">All positions predicted at once</li><li data-hf-id="hf-1c6q">Gradients update weights (backprop)</li></ul>
+        </div>
+        <div data-hf-id="hf-jk23" class="divider"></div>
+        <div data-hf-id="hf-kzv7" class="panel" id="f06-infer">
+          <div data-hf-id="hf-413j" class="tag">Inference</div>
+          <h3 data-hf-id="hf-eh2w">Autoregressive generation</h3>
+          <div data-hf-id="hf-8unb" class="diagram">
+            <div data-hf-id="hf-l0e2" class="row"><span data-hf-id="hf-62dy" class="box">prompt</span><span data-hf-id="hf-qe67" class="arrow-r">→</span><span data-hf-id="hf-hc8w" class="box fill">token</span></div>
+            <div data-hf-id="hf-nu9p" class="loop">Append token → re-run model → sample next → repeat until stop</div>
+          </div>
+          <ul data-hf-id="hf-kqbo"><li data-hf-id="hf-ykz2">One token per forward pass</li><li data-hf-id="hf-gkvq">Context grows with each step</li><li data-hf-id="hf-5b3n">Sampling controls creativity</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#f06-train-infer-h", { y: 16, opacity: 0, duration: 0.4 }, 0.2)
+    .from("#f06-train", { x: -40, opacity: 0, duration: 0.6 }, 0.7)
+    .from("#f06-infer", { x: 40, opacity: 0, duration: 0.6 }, 1.0)
+    .from("#f06-train .row", { opacity: 0, x: -12, stagger: 0.15, duration: 0.35 }, 1.8)
+    .from("#f06-infer .row, #f06-infer .loop", { opacity: 0, duration: 0.4, stagger: 0.2 }, 2.4);
+  window.__timelines["06-train-infer"] = tl;
+</script>
+</template>
+</body></html>

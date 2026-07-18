@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"></head><body>
+<template>
+<style>@font-face{font-family:"Newsreader";src:local("Newsreader")}@font-face{font-family:"Hanken Grotesk";src:local("Hanken Grotesk")}@font-face{font-family:"DM Mono";src:local("DM Mono")}
+  #root { position:absolute; inset:0; container-type:size; --paper:#F0EBDE; --ink:#1F2BE0; --grid:rgba(31,43,224,0.10); font-family:"Hanken Grotesk",sans-serif; color:var(--ink); }
+  .bg { position:absolute; inset:0; background:var(--paper); background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:38px 38px; }
+  .wrap { position:absolute; inset:0; padding:7cqw 8cqw; display:flex; flex-direction:column; gap:2.5cqw; }
+  .topbar h2 { font-family:"Newsreader",serif; font-size:4.2cqw; font-weight:400; border-bottom:1.5px solid var(--ink); padding-bottom:1.2cqw; }
+  .main { flex:1; display:grid; grid-template-columns:1.1fr 0.9fr; gap:5cqw; align-items:center; }
+  .qkv { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5cqw; }
+  .col { border:1.5px solid var(--ink); padding:2cqw 1.5cqw; text-align:center; }
+  .col h3 { font-family:"Newsreader",serif; font-size:3cqw; margin-bottom:0.8cqw; }
+  .col p { font-family:"DM Mono",monospace; font-size:0.95cqw; line-height:1.4; }
+  .formula { margin-top:2cqw; font-family:"DM Mono",monospace; font-size:1.15cqw; padding:1.5cqw; border:1px solid rgba(31,43,224,0.18); background:rgba(31,43,224,0.04); line-height:1.6; }
+  .matrix-wrap h4 { font-size:1cqw; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:1cqw; }
+  .matrix { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; border:1.5px solid var(--ink); padding:3px; }
+  .cell { aspect-ratio:1; background:var(--grid); }
+  .cell.hi { background:var(--ink); }
+  .cell.mid { background:rgba(31,43,224,0.45); }
+  .legend { font-size:1.0cqw; line-height:1.45; margin-top:1.2cqw; max-width:36cqw; }
+</style>
+<div data-hf-id="hf-ewvb" id="root" data-composition-id="05-attention" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-cv73" class="clip bg">
+    <div data-hf-id="hf-wnm4" class="wrap">
+      <div data-hf-id="hf-mndw" class="topbar"><h2 data-hf-id="hf-4ch0" id="f05-attention-h">Self-Attention</h2></div>
+      <div data-hf-id="hf-k15r" class="main">
+        <div data-hf-id="hf-yeow">
+          <div data-hf-id="hf-2cum" class="qkv" id="f05-qkv">
+            <div data-hf-id="hf-cq8p" class="col" id="f05-q"><h3 data-hf-id="hf-u17z">Q</h3><p data-hf-id="hf-dyt3">Query<br data-hf-id="hf-x5px">what am I looking for?</p></div>
+            <div data-hf-id="hf-x4v7" class="col" id="f05-k"><h3 data-hf-id="hf-wf25">K</h3><p data-hf-id="hf-fkkv">Key<br data-hf-id="hf-rsrt">what do I contain?</p></div>
+            <div data-hf-id="hf-1ur2" class="col" id="f05-v"><h3 data-hf-id="hf-v852">V</h3><p data-hf-id="hf-u6p0">Value<br data-hf-id="hf-szow">information to pass</p></div>
+          </div>
+          <div data-hf-id="hf-qaql" class="formula" id="f05-formula">Attention(Q,K,V) = softmax(QKᵀ / √dₖ) · V</div>
+        </div>
+        <div data-hf-id="hf-s7hc" class="matrix-wrap">
+          <h4 data-hf-id="hf-vrfh">Attention weights (example)</h4>
+          <div data-hf-id="hf-c4i2" class="matrix" id="f05-matrix">
+            <div data-hf-id="hf-0bv1" class="cell hi"></div><div data-hf-id="hf-tgky" class="cell mid"></div><div data-hf-id="hf-7184" class="cell"></div><div data-hf-id="hf-am8c" class="cell"></div>
+            <div data-hf-id="hf-z27q" class="cell mid"></div><div data-hf-id="hf-mm9t" class="cell hi"></div><div data-hf-id="hf-zgir" class="cell mid"></div><div data-hf-id="hf-9fb9" class="cell"></div>
+            <div data-hf-id="hf-9tma" class="cell"></div><div data-hf-id="hf-zuts" class="cell mid"></div><div data-hf-id="hf-nt6w" class="cell hi"></div><div data-hf-id="hf-x2ol" class="cell mid"></div>
+            <div data-hf-id="hf-bt5f" class="cell"></div><div data-hf-id="hf-c7gg" class="cell"></div><div data-hf-id="hf-xgzm" class="cell mid"></div><div data-hf-id="hf-nevv" class="cell hi"></div>
+          </div>
+          <p data-hf-id="hf-1102" class="legend" id="f05-legend">Each row: one token's weighted mix of all token values. Enables long-range context in one pass.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#f05-attention-h", { y: 16, opacity: 0, duration: 0.4 }, 0.2)
+    .from(["#f05-q","#f05-k","#f05-v"], { y: 24, opacity: 0, duration: 0.45, stagger: 0.2 }, 0.7)
+    .from("#f05-formula", { opacity: 0, y: 12, duration: 0.5 }, 1.8)
+    .from("#f05-matrix .cell", { scale: 0, opacity: 0, duration: 0.25, stagger: 0.04 }, 2.6)
+    .from("#f05-legend", { opacity: 0, duration: 0.4 }, 3.8);
+  window.__timelines["05-attention"] = tl;
+</script>
+</template>
+</body></html>

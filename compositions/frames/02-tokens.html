@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"></head><body>
+<template>
+<style>@font-face{font-family:"Newsreader";src:local("Newsreader")}@font-face{font-family:"Hanken Grotesk";src:local("Hanken Grotesk")}@font-face{font-family:"DM Mono";src:local("DM Mono")}
+  #root { position: absolute; inset: 0; container-type: size; --paper:#F0EBDE; --ink:#1F2BE0; --grid:rgba(31,43,224,0.10); --faint:rgba(31,43,224,0.18); font-family:"Hanken Grotesk",sans-serif; color:var(--ink); }
+  .bg { position:absolute; inset:0; background:var(--paper); background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:38px 38px; }
+  .wrap { position:absolute; inset:0; padding:8cqw; display:flex; flex-direction:column; gap:3cqw; }
+  .topbar { border-bottom:1.5px solid var(--ink); padding-bottom:1.5cqw; display:flex; justify-content:space-between; align-items:baseline; }
+  .topbar h2 { font-family:"Newsreader",serif; font-size:4.5cqw; font-weight:400; }
+  .topbar span { font-family:"DM Mono",monospace; font-size:1cqw; letter-spacing:0.1em; text-transform:uppercase; }
+  .stage { flex:1; display:grid; grid-template-rows:auto auto 1fr; gap:2.5cqw; align-content:center; }
+  .label { font-size:1cqw; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink); opacity:0.7; }
+  .text-row { display:flex; align-items:center; gap:2cqw; }
+  .prompt { font-family:"Newsreader",serif; font-size:4cqw; padding:1.5cqw 2.5cqw; border:1.5px solid var(--ink); background:var(--paper); }
+  .arrow { font-family:"DM Mono",monospace; font-size:2cqw; }
+  .tokens { display:flex; gap:1.2cqw; flex-wrap:wrap; }
+  .token { font-family:"DM Mono",monospace; font-size:1.6cqw; padding:1cqw 1.6cqw; border:1.5px solid var(--ink); background:var(--paper); }
+  .vecs { display:flex; gap:1.5cqw; align-items:flex-end; height:16cqw; }
+  .vec-col { display:flex; flex-direction:column; align-items:center; gap:0.8cqw; flex:1; }
+  .vec-bar { width:100%; background:var(--ink); display:flex; flex-direction:column-reverse; gap:2px; padding:2px; border:1.5px solid var(--ink); min-height:2cqw; }
+  .cell { height:1.2cqw; background:var(--grid); }
+  .cell.on { background:var(--ink); }
+  .vec-label { font-family:"DM Mono",monospace; font-size:0.9cqw; }
+  .caption { font-size:1.4cqw; max-width:70cqw; line-height:1.5; }
+</style>
+<div data-hf-id="hf-k1cy" id="root" data-composition-id="02-tokens" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-cv73" class="clip bg">
+    <div data-hf-id="hf-wnm4" class="wrap">
+      <div data-hf-id="hf-mndw" class="topbar"><h2 data-hf-id="hf-7vun" id="f02-tokens-h">Tokenization</h2><span data-hf-id="hf-h95y">Step 01</span></div>
+      <div data-hf-id="hf-tan6" class="stage">
+        <div data-hf-id="hf-yeow"><div data-hf-id="hf-g4cp" class="label">Input text</div><div data-hf-id="hf-n5za" class="text-row"><div data-hf-id="hf-v28x" class="prompt" id="f02-tokens-p">"The cat sat"</div></div></div>
+        <div data-hf-id="hf-y7yw"><div data-hf-id="hf-b66g" class="label">Tokenizer splits into tokens</div><div data-hf-id="hf-l9gk" class="tokens" id="f02-tokens-t">
+          <div data-hf-id="hf-hx1m" class="token">The</div><div data-hf-id="hf-3l69" class="token"> cat</div><div data-hf-id="hf-mb9d" class="token"> sat</div>
+        </div></div>
+        <div data-hf-id="hf-x11t"><div data-hf-id="hf-b8wi" class="label">Embedding lookup → dense vectors</div><div data-hf-id="hf-zsbt" class="vecs" id="f02-tokens-v">
+          <div data-hf-id="hf-7c6z" class="vec-col"><div data-hf-id="hf-3821" class="vec-bar" style="height:12cqw"><div data-hf-id="hf-w35b" class="cell on"></div><div data-hf-id="hf-7184" class="cell"></div><div data-hf-id="hf-yyof" class="cell on"></div><div data-hf-id="hf-ykde" class="cell on"></div><div data-hf-id="hf-am8c" class="cell"></div><div data-hf-id="hf-y62d" class="cell on"></div></div><div data-hf-id="hf-r7im" class="vec-label">v₁</div></div>
+          <div data-hf-id="hf-cz0b" class="vec-col"><div data-hf-id="hf-4i0n" class="vec-bar" style="height:14cqw"><div data-hf-id="hf-0y7k" class="cell on"></div><div data-hf-id="hf-0jwj" class="cell on"></div><div data-hf-id="hf-9fb9" class="cell"></div><div data-hf-id="hf-05li" class="cell on"></div><div data-hf-id="hf-zrah" class="cell on"></div><div data-hf-id="hf-w6j8" class="cell on"></div></div><div data-hf-id="hf-rltn" class="vec-label">v₂</div></div>
+          <div data-hf-id="hf-ckpa" class="vec-col"><div data-hf-id="hf-k3i3" class="vec-bar" style="height:10cqw"><div data-hf-id="hf-9tma" class="cell"></div><div data-hf-id="hf-vs87" class="cell on"></div><div data-hf-id="hf-2w4t" class="cell on"></div><div data-hf-id="hf-bt5f" class="cell"></div><div data-hf-id="hf-3afu" class="cell on"></div><div data-hf-id="hf-3oqv" class="cell on"></div></div><div data-hf-id="hf-s04o" class="vec-label">v₃</div></div>
+        </div><p data-hf-id="hf-vz8h" class="caption" id="f02-tokens-c">Each token maps to a high-dimensional vector the network operates on.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#f02-tokens-h", { y: 20, opacity: 0, duration: 0.5 }, 0.2)
+    .from("#f02-tokens-p", { scale: 0.92, opacity: 0, duration: 0.5 }, 0.6)
+    .from("#f02-tokens-t .token", { y: 24, opacity: 0, duration: 0.4, stagger: 0.15 }, 1.2)
+    .from("#f02-tokens-v .vec-col", { y: 30, opacity: 0, duration: 0.5, stagger: 0.12 }, 2.4)
+    .from("#f02-tokens-c", { opacity: 0, duration: 0.5 }, 3.4);
+  window.__timelines["02-tokens"] = tl;
+</script>
+</template>
+</body></html>

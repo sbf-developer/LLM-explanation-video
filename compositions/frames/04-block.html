@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"></head><body>
+<template>
+<style>@font-face{font-family:"Newsreader";src:local("Newsreader")}@font-face{font-family:"Hanken Grotesk";src:local("Hanken Grotesk")}@font-face{font-family:"DM Mono";src:local("DM Mono")}
+  #root { position:absolute; inset:0; container-type:size; --paper:#F0EBDE; --ink:#1F2BE0; --grid:rgba(31,43,224,0.10); --faint:rgba(31,43,224,0.18); font-family:"Hanken Grotesk",sans-serif; color:var(--ink); }
+  .bg { position:absolute; inset:0; background:var(--paper); background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:38px 38px; }
+  .wrap { position:absolute; inset:0; padding:7cqw 10cqw; display:grid; grid-template-columns:1fr 1.2fr; gap:6cqw; align-items:center; }
+  .left h2 { font-family:"Newsreader",serif; font-size:4.5cqw; font-weight:400; line-height:1; margin-bottom:2cqw; }
+  .left p { font-size:1.35cqw; line-height:1.55; max-width:36cqw; }
+  .stack { display:flex; flex-direction:column; gap:0; border:1.5px solid var(--ink); }
+  .layer { padding:1.4cqw 2cqw; border-bottom:1px solid var(--faint); display:flex; justify-content:space-between; align-items:center; background:var(--paper); }
+  .layer:last-child { border-bottom:none; }
+  .layer.attn { background:var(--ink); color:var(--paper); }
+  .layer.ffn { border-left:4px solid var(--ink); }
+  .layer-name { font-family:"Newsreader",serif; font-size:1.7cqw; }
+  .layer-tag { font-family:"DM Mono",monospace; font-size:0.85cqw; letter-spacing:0.06em; opacity:0.8; }
+  .residual { text-align:center; font-family:"DM Mono",monospace; font-size:0.95cqw; padding:0.6cqw; color:var(--ink); opacity:0.7; letter-spacing:0.08em; }
+  .repeat { margin-top:2cqw; font-family:"DM Mono",monospace; font-size:1cqw; letter-spacing:0.1em; text-transform:uppercase; }
+</style>
+<div data-hf-id="hf-e453" id="root" data-composition-id="04-block" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-cv73" class="clip bg">
+    <div data-hf-id="hf-wnm4" class="wrap">
+      <div data-hf-id="hf-i0dv" class="left">
+        <h2 data-hf-id="hf-vix9" id="f04-block-h">One Transformer Block</h2>
+        <p data-hf-id="hf-1d84" id="f04-block-p">Pre-norm architecture (used in GPT-3+). Same block repeated N times — depth scales capability.</p>
+        <div data-hf-id="hf-sadd" class="repeat" id="f04-block-r">× N layers</div>
+      </div>
+      <div data-hf-id="hf-ckor" class="stack" id="f04-block-stack">
+        <div data-hf-id="hf-m15v" class="layer" id="f04-l1"><span data-hf-id="hf-uqzd" class="layer-name">Layer Norm</span><span data-hf-id="hf-vwbp" class="layer-tag">LN</span></div>
+        <div data-hf-id="hf-mv6f" class="layer attn" id="f04-l2"><span data-hf-id="hf-80in" class="layer-name">Multi-Head Self-Attention</span><span data-hf-id="hf-gtgh" class="layer-tag">MHA</span></div>
+        <div data-hf-id="hf-j9ln" class="residual" id="f04-r1">+ residual</div>
+        <div data-hf-id="hf-bxc1" class="layer" id="f04-l3"><span data-hf-id="hf-k25p" class="layer-name">Layer Norm</span><span data-hf-id="hf-5fax" class="layer-tag">LN</span></div>
+        <div data-hf-id="hf-uzh8" class="layer ffn" id="f04-l4"><span data-hf-id="hf-8epe" class="layer-name">Feed-Forward Network</span><span data-hf-id="hf-alnh" class="layer-tag">FFN · 4× expand</span></div>
+        <div data-hf-id="hf-iagw" class="residual" id="f04-r2">+ residual</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#f04-block-h", { y: 20, opacity: 0, duration: 0.5 }, 0.2)
+    .from("#f04-block-p", { opacity: 0, duration: 0.4 }, 0.6)
+    .from(["#f04-l1","#f04-l2","#f04-r1","#f04-l3","#f04-l4","#f04-r2"], { x: 40, opacity: 0, duration: 0.45, stagger: 0.35 }, 1.0)
+    .from("#f04-block-r", { opacity: 0, duration: 0.4 }, 4.2);
+  window.__timelines["04-block"] = tl;
+</script>
+</template>
+</body></html>

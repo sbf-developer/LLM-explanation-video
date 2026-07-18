@@ -1,0 +1,5 @@
+node_modules/
+.waveform-cache/
+audio_request.json
+audio_engine_meta.json
+assets/voice/test.wav

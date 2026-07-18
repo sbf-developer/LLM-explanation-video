@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"></head><body>
+<template>
+<style>@font-face{font-family:"Newsreader";src:local("Newsreader")}@font-face{font-family:"Hanken Grotesk";src:local("Hanken Grotesk")}@font-face{font-family:"DM Mono";src:local("DM Mono")}
+  #root {
+    position: absolute; inset: 0; container-type: size;
+    --paper: #F0EBDE; --ink: #1F2BE0; --ink-soft: #5560E5; --grid: rgba(31,43,224,0.10);
+    font-family: "Hanken Grotesk", sans-serif; color: var(--ink);
+  }
+  .bg {
+    position: absolute; inset: 0;
+    background: var(--paper);
+    background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .hair-t, .hair-b { position: absolute; left: 4cqw; right: 4cqw; height: 1.5px; background: var(--ink); }
+  .hair-t { top: 2.8cqw; } .hair-b { bottom: 2.8cqw; }
+  .content { position: absolute; inset: 0; padding: 10cqw 8cqw; display: flex; flex-direction: column; justify-content: center; }
+  .kicker { font-size: 1.1cqw; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 2cqw; }
+  .hero { font-family: "Newsreader", serif; font-weight: 400; font-size: 9.5cqw; line-height: 0.92; letter-spacing: -0.01em; max-width: 78cqw; }
+  .sub { font-family: "Newsreader", serif; font-style: italic; font-size: 3.2cqw; color: var(--ink-soft); margin-top: 3cqw; max-width: 62cqw; line-height: 1.2; }
+  .mono { font-family: "DM Mono", monospace; font-size: 1cqw; position: absolute; bottom: 5cqw; right: 5cqw; letter-spacing: 0.06em; }
+  .glitch { position: absolute; right: 0; top: 0; bottom: 0; width: 18cqw; opacity: 0.35;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 8px); }
+</style>
+<div data-hf-id="hf-lutg" id="root" data-composition-id="01-hook" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-cv73" class="clip bg">
+    <div data-hf-id="hf-nkg7" class="hair-t"></div><div data-hf-id="hf-77f5" class="hair-b"></div><div data-hf-id="hf-b5jj" class="glitch"></div>
+    <div data-hf-id="hf-mcm7" class="content">
+      <div data-hf-id="hf-b455" class="kicker" id="f01-hook-kicker">Concept 01</div>
+      <h1 data-hf-id="hf-nzzn" class="hero" id="f01-hook-title">Large Language Models</h1>
+      <p data-hf-id="hf-a3lg" class="sub" id="f01-hook-sub">Predict the next token — one piece of text at a time.</p>
+    </div>
+    <div data-hf-id="hf-l6ic" class="mono">001 / 007</div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#f01-hook-kicker", { y: 20, opacity: 0, duration: 0.5, ease: "power2.out" }, 0.2)
+    .from("#f01-hook-title", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out" }, 0.5)
+    .from("#f01-hook-sub", { y: 24, opacity: 0, duration: 0.7, ease: "power2.out" }, 1.2);
+  window.__timelines["01-hook"] = tl;
+</script>
+</template>
+</body></html>

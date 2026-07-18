@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"></head><body>
+<template>
+<style>@font-face{font-family:"Newsreader";src:local("Newsreader")}@font-face{font-family:"Hanken Grotesk";src:local("Hanken Grotesk")}@font-face{font-family:"DM Mono";src:local("DM Mono")}
+  #root { position:absolute; inset:0; container-type:size; --paper:#F0EBDE; --ink:#1F2BE0; --ink-soft:#5560E5; --grid:rgba(31,43,224,0.10); font-family:"Hanken Grotesk",sans-serif; color:var(--ink); }
+  .bg { position:absolute; inset:0; background:var(--paper); background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:38px 38px; }
+  .hair-t,.hair-b { position:absolute; left:4cqw; right:4cqw; height:1.5px; background:var(--ink); }
+  .hair-t { top:2.8cqw; } .hair-b { bottom:2.8cqw; }
+  .content { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8cqw; }
+  .kicker { font-size:1cqw; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:2.5cqw; }
+  .quote { font-family:"Newsreader",serif; font-size:5.5cqw; line-height:1.08; letter-spacing:-0.005em; max-width:72cqw; }
+  .attr { margin-top:3cqw; width:12cqw; height:1px; background:var(--ink); }
+  .byline { font-family:"DM Mono",monospace; font-size:1.05cqw; margin-top:1.5cqw; letter-spacing:0.06em; }
+  .glitch { position:absolute; left:0; top:0; bottom:0; width:12cqw; opacity:0.2; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 8px); }
+</style>
+<div data-hf-id="hf-9ouz" id="root" data-composition-id="07-summary" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-cv73" class="clip bg">
+    <div data-hf-id="hf-nkg7" class="hair-t"></div><div data-hf-id="hf-77f5" class="hair-b"></div><div data-hf-id="hf-b5jj" class="glitch"></div>
+    <div data-hf-id="hf-mcm7" class="content">
+      <div data-hf-id="hf-hm4v" class="kicker" id="f07-summary-k">Summary</div>
+      <p data-hf-id="hf-zgll" class="quote" id="f07-summary-q">Tokens in. Stacked transformers. Next token out.</p>
+      <div data-hf-id="hf-5jph" class="attr" id="f07-summary-a"></div>
+      <p data-hf-id="hf-8250" class="byline" id="f07-summary-b">Simple objective — remarkable capability</p>
+    </div>
+  </div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#f07-summary-k", { opacity: 0, y: 12, duration: 0.4 }, 0.3)
+    .from("#f07-summary-q", { opacity: 0, y: 28, duration: 0.8, ease: "power2.out" }, 0.7)
+    .from("#f07-summary-a", { scaleX: 0, duration: 0.5 }, 1.6)
+    .from("#f07-summary-b", { opacity: 0, duration: 0.4 }, 2.0);
+  window.__timelines["07-summary"] = tl;
+</script>
+</template>
+</body></html>
